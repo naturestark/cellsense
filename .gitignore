@@ -1,0 +1,33 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Local environment & secret files
+.env
+.env.local
+.env.*.local
+*.local
+*.pem
+*.key
+
+# Temporary datasets & raw third-party archives
+*.mat
+data/raw/
+tmp/
+temp/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
