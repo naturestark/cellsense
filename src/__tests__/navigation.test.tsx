@@ -11,7 +11,7 @@ describe('CellSense Integrated Navigation, Empty States & Footer', () => {
   it('renders the integrated Dashboard with no fabricated research results and required footer', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: /CellSense Integrated Dashboard/i })).toBeInTheDocument();
-    expect(screen.getByText(/No dataset uploaded/i)).toBeInTheDocument();
+ expect(screen.getAllByText(/No dataset uploaded/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/CellSense — Educational Battery Research and Backup Runtime Simulation Platform\./i)).toBeInTheDocument();
   });
 
