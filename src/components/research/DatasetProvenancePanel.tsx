@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileJson, ShieldCheck, Upload } from 'lucide-react';
+import { FileJson, ShieldCheck } from 'lucide-react';
 import type { ParsedDataset } from '../../types/dataset';
 import type { DatasetProvenanceMetadata } from '../../services/nasaSchemaService';
 import { StatusBadge } from '../common/StatusBadge';

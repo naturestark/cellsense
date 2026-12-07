@@ -29,7 +29,7 @@ export default function App() {
   const [uploadedDataset, setUploadedDataset] = useState<ParsedDataset | null>(null);
   const [columnMapping, setColumnMapping] = useState<ColumnMapping>(createEmptyColumnMapping);
   const [trainedResults, setTrainedResults] = useState<TrainedModelResult[]>([]);
-  const [riskAssessments, setRiskAssessments] = useState<BatteryRiskAssessment[]>([]);
+  const [, setRiskAssessments] = useState<BatteryRiskAssessment[]>([]);
   const [simulationConfig, setSimulationConfig] = useState<SimulationConfig>(DEFAULT_SIMULATION_CONFIG);
   const [activityLog, setActivityLog] = useState<ActivityEntry[]>([]);
 
@@ -99,11 +99,6 @@ export default function App() {
             mapping={columnMapping}
             onDatasetLoaded={handleDatasetLoaded}
             onMappingChange={handleMappingChange}
-            onApplyProposedMapping={(nextMap) => {
-              setColumnMapping(nextMap);
-              setTrainedResults([]);
-              recordActivity('Dataset', 'Accepted exact-match standard column mappings.');
-            }}
             onApplyProposedMapping={(nextMap) => {
               setColumnMapping(nextMap);
               setTrainedResults([]);

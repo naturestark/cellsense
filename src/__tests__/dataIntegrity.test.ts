@@ -5,15 +5,15 @@ import { calculateSoh, calculateCapacityFade } from '../services/batteryHealthSe
 import type { ColumnMapping } from '../types/dataset';
 
 const BASE_MAPPING: ColumnMapping = {
-  battery_id: 'battery_id',
-  cycle_number: 'cycle_number',
-  discharge_capacity: 'discharge_capacity_ah',
+  batteryId: 'battery_id',
+  cycleNumber: 'cycle_number',
+  dischargeCapacity: 'discharge_capacity_ah',
+  chargeCapacity: null,
   temperature: 'temperature',
   voltage: 'voltage',
   current: 'current',
-  internal_resistance: 'internal_resistance',
-  timestamp: null,
-  discharge_duration: null,
+  internalResistance: 'internal_resistance',
+  dischargeDuration: null,
 };
 
 describe('Task 012 Data Integrity & Edge-Case Audit Suite', () => {
@@ -60,7 +60,7 @@ describe('Task 012 Data Integrity & Edge-Case Audit Suite', () => {
       temperature: null,
       voltage: null,
       current: null,
-      internal_resistance: null,
+      internalResistance: null,
     });
     expect(report.checks.length).toBeGreaterThan(0);
   });
@@ -73,7 +73,7 @@ describe('Task 012 Data Integrity & Edge-Case Audit Suite', () => {
       'B0005,2,1.84',
     ].join('\n');
     const { dataset } = parseCsvText(csv, 'multi.csv', csv.length);
-    const uniqueIds = new Set(dataset!.rows.map((r) => r['battery_id']));
+    const uniqueIds = new Set(dataset!.rawRows.map((r) => r['battery_id']));
     expect(uniqueIds.size).toBe(2);
     expect(uniqueIds.has('B0005')).toBe(true);
     expect(uniqueIds.has('B0006')).toBe(true);
@@ -108,7 +108,7 @@ describe('Task 012 Data Integrity & Edge-Case Audit Suite', () => {
       temperature: null,
       voltage: null,
       current: null,
-      internal_resistance: null,
+      internalResistance: null,
     });
     expect(report.errors.length).toBe(0);
   });
