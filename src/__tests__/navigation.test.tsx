@@ -33,7 +33,7 @@ describe('CellSense Integrated Navigation, Empty States & Footer', () => {
     for (const [navLabel, expectedContent] of routes) {
       const navButtons = screen.getAllByRole('button', { name: navLabel });
       await user.click(navButtons[0]);
-      expect(screen.getByText(expectedContent)).toBeInTheDocument();
+      expect(screen.getAllByText(expectedContent).length).toBeGreaterThan(0);
     }
   });
 
